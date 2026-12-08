@@ -32,9 +32,12 @@ def run(seed=None):
     idx = Index(cases, draw.nick)
     out = {"households": len(cases), "app_users": len(users), "seed": a["seed"], "strategies": []}
     examples = defaultdict(list)
+    on_case = [u for u in users if u.role != "helper"]
+    helpers = [u for u in users if u.role == "helper"]
+    out["on_case_users"], out["helpers"] = len(on_case), len(helpers)
     for key, label in STRATEGIES:
         fn = getattr(idx, key)
-        tally = Counter()
+        tally, helper_tally = Counter(), Counter()
         by_noise = defaultdict(Counter)
         for u in users:
             kind, cid = fn(u)
@@ -52,15 +55,19 @@ def run(seed=None):
                     rec = idx.case[cid].adults
                     examples[key].append({"typed": f"{u.first} {u.last} {u.dob}", "noise": u.noise,
                                           "linked_to": [f"{p.first.title()} {p.last.title()} {p.dob}" for p in rec]})
+            if u.role == "helper":
+                # A helper is not on the case. Whatever the method returns, the honest outcome is the
+                # authorized-representative path; record what the method would have done.
+                helper_tally[kind] += 1
+                continue
             tally[kind] += 1
-            tag = u.role if u.role == "helper" else (u.noise[0] if u.noise else "clean")
-            by_noise[tag][kind] += 1
-        n = len(users)
+            by_noise[u.noise[0] if u.noise else "clean"][kind] += 1
+        n = len(on_case)
+        linked = tally["correct"] + tally["linked_after_code"]
         out["strategies"].append({
-            "key": key, "label": label, "counts": dict(tally),
-            "linked_pct": round(100 * (tally["correct"] + tally["linked_after_code"]) / n, 2),
+            "key": key, "label": label, "counts": dict(tally), "helper_counts": dict(helper_tally),
+            "linked": linked, "linked_pct": 100 * linked / n,
             "wrong": tally["wrong"],
-            "wrong_per_100k": round(100000 * tally["wrong"] / n, 1),
             "by_noise": {k: dict(v) for k, v in by_noise.items()},
         })
     out["wrong_examples"] = examples
@@ -76,11 +83,11 @@ def run(seed=None):
 
 
 if __name__ == "__main__":
-    seeds = [int(s) for s in sys.argv[1:]] or [None]
+    seeds = [int(s) for s in sys.argv[1:]] or [20261208, 7, 99]
     runs = [run(s) for s in seeds]
     (ROOT / "results").mkdir(exist_ok=True)
-    json.dump(runs[0] if len(runs) == 1 else runs, open(ROOT / "results" / "match_study.json", "w"), indent=1, default=str)
+    json.dump(runs, open(ROOT / "results" / "match_study.json", "w"), indent=1, default=str)
     for r in runs:
         print("seed", r["seed"], "users", r["app_users"], "pairs", r["same_name_dob_pairs"], r["seconds"], "s")
         for s in r["strategies"]:
-            print(f"  {s['key']:22s} linked {s['linked_pct']:6.2f}%  wrong {s['wrong']:4d}  {s['counts']}")
+            print(f"  {s['key']:22s} linked {s['linked_pct']:6.3f}%  wrong {s['wrong']:4d}  {s['counts']} helpers {s['helper_counts']}")

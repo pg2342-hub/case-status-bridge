@@ -9,12 +9,15 @@
     "label": "Name and birth date, exact",
     "counts": {
      "correct": 79162,
-     "none": 15754,
+     "none": 12784,
      "ambiguous": 8
     },
-    "linked_pct": 83.4,
+    "helper_counts": {
+     "none": 2970
+    },
+    "linked": 79162,
+    "linked_pct": 86.08869652217413,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65442,
@@ -28,9 +31,6 @@
      },
      "dropped_second_surname": {
       "none": 4420
-     },
-     "helper": {
-      "none": 2970
      },
      "card_replaced": {
       "correct": 5785,
@@ -57,12 +57,15 @@
     "label": "Name and birth date, cleaned up (accents, nicknames, two surnames)",
     "counts": {
      "correct": 86700,
-     "none": 8213,
+     "none": 5243,
      "ambiguous": 11
     },
-    "linked_pct": 91.34,
+    "helper_counts": {
+     "none": 2970
+    },
+    "linked": 86700,
+    "linked_pct": 94.28627357156839,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65440,
@@ -79,9 +82,6 @@
      "dropped_second_surname": {
       "correct": 4153,
       "none": 267
-     },
-     "helper": {
-      "none": 2970
      },
      "card_replaced": {
       "correct": 5785,
@@ -108,12 +108,15 @@
     "label": "Name and birth date, fuzzy (spelling and swapped day/month)",
     "counts": {
      "correct": 89416,
-     "none": 5457,
+     "none": 2487,
      "ambiguous": 51
     },
-    "linked_pct": 94.2,
+    "helper_counts": {
+     "none": 2970
+    },
+    "linked": 89416,
+    "linked_pct": 97.23992430998108,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65411,
@@ -132,9 +135,6 @@
       "correct": 4281,
       "none": 136,
       "ambiguous": 3
-     },
-     "helper": {
-      "none": 2970
      },
      "card_replaced": {
       "correct": 5781,
@@ -160,12 +160,16 @@
     "key": "card_only",
     "label": "EBT card number only",
     "counts": {
-     "correct": 87188,
-     "none": 7736
+     "correct": 84441,
+     "none": 7513
     },
-    "linked_pct": 91.85,
+    "helper_counts": {
+     "correct": 2747,
+     "none": 223
+    },
+    "linked": 84441,
+    "linked_pct": 91.82961045740261,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65449
@@ -181,10 +185,6 @@
      "dropped_second_surname": {
       "correct": 4071,
       "none": 349
-     },
-     "helper": {
-      "correct": 2747,
-      "none": 223
      },
      "card_replaced": {
       "none": 5786
@@ -212,11 +212,14 @@
     "label": "EBT card number plus a birth date on the case",
     "counts": {
      "correct": 83766,
-     "none": 11158
+     "none": 8188
     },
-    "linked_pct": 88.25,
+    "helper_counts": {
+     "none": 2970
+    },
+    "linked": 83766,
+    "linked_pct": 91.09554777388695,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65449
@@ -232,9 +235,6 @@
      "dropped_second_surname": {
       "correct": 4035,
       "none": 385
-     },
-     "helper": {
-      "none": 2970
      },
      "card_replaced": {
       "none": 5786
@@ -260,14 +260,19 @@
     "label": "Card plus birth date; otherwise a one-time code to the phone on the case",
     "counts": {
      "correct": 83766,
-     "linked_after_code": 8549,
-     "none": 438,
-     "code_failed": 2166,
+     "linked_after_code": 6362,
+     "code_failed": 1606,
+     "none": 215,
      "ambiguous": 5
     },
-    "linked_pct": 97.25,
+    "helper_counts": {
+     "linked_after_code": 2187,
+     "none": 223,
+     "code_failed": 560
+    },
+    "linked": 90128,
+    "linked_pct": 98.01422450355612,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65449
@@ -288,11 +293,6 @@
       "linked_after_code": 305,
       "none": 15,
       "code_failed": 65
-     },
-     "helper": {
-      "linked_after_code": 2187,
-      "none": 223,
-      "code_failed": 560
      },
      "card_replaced": {
       "linked_after_code": 4633,
@@ -323,6 +323,8 @@
     }
    }
   ],
+  "on_case_users": 91954,
+  "helpers": 2970,
   "wrong_examples": {},
   "attacks": {
    "knows_name_and_birthday": {
@@ -371,7 +373,7 @@
    "other_adult": 4545
   },
   "same_name_dob_pairs": 19,
-  "seconds": 43.5
+  "seconds": 42.9
  },
  {
   "households": 380000,
@@ -383,20 +385,20 @@
     "label": "Name and birth date, exact",
     "counts": {
      "correct": 79268,
-     "none": 15708,
+     "none": 12783,
      "ambiguous": 6,
      "wrong": 1
     },
-    "linked_pct": 83.45,
+    "helper_counts": {
+     "none": 2925
+    },
+    "linked": 79268,
+    "linked_pct": 86.10658497903496,
     "wrong": 1,
-    "wrong_per_100k": 1.1,
     "by_noise": {
      "clean": {
       "correct": 65473,
       "ambiguous": 6
-     },
-     "helper": {
-      "none": 2925
      },
      "moved": {
       "correct": 8014
@@ -432,19 +434,19 @@
     "label": "Name and birth date, cleaned up (accents, nicknames, two surnames)",
     "counts": {
      "correct": 86865,
-     "none": 8103,
+     "none": 5178,
      "ambiguous": 15
     },
-    "linked_pct": 91.45,
+    "helper_counts": {
+     "none": 2925
+    },
+    "linked": 86865,
+    "linked_pct": 94.35899107084664,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65468,
       "ambiguous": 11
-     },
-     "helper": {
-      "none": 2925
      },
      "moved": {
       "correct": 8014
@@ -483,21 +485,20 @@
     "label": "Name and birth date, fuzzy (spelling and swapped day/month)",
     "counts": {
      "correct": 89589,
-     "none": 5348,
-     "ambiguous": 44,
+     "none": 2425,
+     "ambiguous": 44
+    },
+    "helper_counts": {
+     "none": 2923,
      "wrong": 2
     },
-    "linked_pct": 94.32,
-    "wrong": 2,
-    "wrong_per_100k": 2.1,
+    "linked": 89589,
+    "linked_pct": 97.31799517695366,
+    "wrong": 0,
     "by_noise": {
      "clean": {
       "correct": 65450,
       "ambiguous": 29
-     },
-     "helper": {
-      "none": 2923,
-      "wrong": 2
      },
      "moved": {
       "correct": 8013,
@@ -538,19 +539,19 @@
     "key": "card_only",
     "label": "EBT card number only",
     "counts": {
-     "correct": 87301,
-     "none": 7682
+     "correct": 84602,
+     "none": 7456
     },
-    "linked_pct": 91.91,
+    "helper_counts": {
+     "none": 226,
+     "correct": 2699
+    },
+    "linked": 84602,
+    "linked_pct": 91.9007582176454,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65479
-     },
-     "helper": {
-      "none": 226,
-      "correct": 2699
      },
      "moved": {
       "correct": 7332,
@@ -589,19 +590,19 @@
     "key": "card_dob",
     "label": "EBT card number plus a birth date on the case",
     "counts": {
-     "correct": 83852,
-     "none": 11131
+     "correct": 83851,
+     "none": 8207
     },
-    "linked_pct": 88.28,
+    "helper_counts": {
+     "none": 2924,
+     "correct": 1
+    },
+    "linked": 83851,
+    "linked_pct": 91.08496817223924,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65479
-     },
-     "helper": {
-      "none": 2924,
-      "correct": 1
      },
      "moved": {
       "correct": 7332,
@@ -638,24 +639,24 @@
     "key": "chain",
     "label": "Card plus birth date; otherwise a one-time code to the phone on the case",
     "counts": {
-     "correct": 83852,
-     "none": 448,
-     "linked_after_code": 8477,
-     "code_failed": 2201,
+     "correct": 83851,
+     "code_failed": 1671,
+     "linked_after_code": 6309,
+     "none": 222,
      "ambiguous": 5
     },
-    "linked_pct": 97.21,
+    "helper_counts": {
+     "none": 226,
+     "linked_after_code": 2168,
+     "code_failed": 530,
+     "correct": 1
+    },
+    "linked": 90160,
+    "linked_pct": 97.93825631666992,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65479
-     },
-     "helper": {
-      "none": 226,
-      "linked_after_code": 2168,
-      "code_failed": 530,
-      "correct": 1
      },
      "moved": {
       "correct": 7332,
@@ -704,6 +705,8 @@
     }
    }
   ],
+  "on_case_users": 92058,
+  "helpers": 2925,
   "wrong_examples": {
    "name_dob_exact": [
     {
@@ -782,7 +785,7 @@
    "other_adult": 4579
   },
   "same_name_dob_pairs": 22,
-  "seconds": 44.7
+  "seconds": 45.4
  },
  {
   "households": 380000,
@@ -794,13 +797,17 @@
     "label": "Name and birth date, exact",
     "counts": {
      "correct": 79483,
-     "none": 15601,
-     "wrong": 3,
+     "none": 12879,
+     "wrong": 2,
      "ambiguous": 6
     },
-    "linked_pct": 83.58,
-    "wrong": 3,
-    "wrong_per_100k": 3.2,
+    "helper_counts": {
+     "none": 2722,
+     "wrong": 1
+    },
+    "linked": 79483,
+    "linked_pct": 86.04850059543142,
+    "wrong": 2,
     "by_noise": {
      "clean": {
       "correct": 65745,
@@ -809,10 +816,6 @@
      "typo": {
       "none": 2363,
       "correct": 78
-     },
-     "helper": {
-      "none": 2722,
-      "wrong": 1
      },
      "moved": {
       "correct": 8052
@@ -847,13 +850,17 @@
     "label": "Name and birth date, cleaned up (accents, nicknames, two surnames)",
     "counts": {
      "correct": 87228,
-     "none": 7853,
+     "none": 5131,
      "ambiguous": 10,
-     "wrong": 2
+     "wrong": 1
     },
-    "linked_pct": 91.73,
-    "wrong": 2,
-    "wrong_per_100k": 2.1,
+    "helper_counts": {
+     "none": 2722,
+     "wrong": 1
+    },
+    "linked": 87228,
+    "linked_pct": 94.43325755115298,
+    "wrong": 1,
     "by_noise": {
      "clean": {
       "correct": 65744,
@@ -862,10 +869,6 @@
      "typo": {
       "none": 2352,
       "correct": 89
-     },
-     "helper": {
-      "none": 2722,
-      "wrong": 1
      },
      "moved": {
       "correct": 8051,
@@ -902,13 +905,17 @@
     "label": "Name and birth date, fuzzy (spelling and swapped day/month)",
     "counts": {
      "correct": 89866,
-     "none": 5190,
+     "none": 2469,
      "ambiguous": 34,
-     "wrong": 3
+     "wrong": 1
     },
-    "linked_pct": 94.5,
-    "wrong": 3,
-    "wrong_per_100k": 3.2,
+    "helper_counts": {
+     "none": 2721,
+     "wrong": 2
+    },
+    "linked": 89866,
+    "linked_pct": 97.28916314820829,
+    "wrong": 1,
     "by_noise": {
      "clean": {
       "correct": 65730,
@@ -917,10 +924,6 @@
      "typo": {
       "correct": 2300,
       "none": 141
-     },
-     "helper": {
-      "none": 2721,
-      "wrong": 2
      },
      "moved": {
       "correct": 8047,
@@ -957,12 +960,16 @@
     "key": "card_only",
     "label": "EBT card number only",
     "counts": {
-     "correct": 87595,
-     "none": 7498
+     "correct": 85105,
+     "none": 7265
     },
-    "linked_pct": 92.12,
+    "helper_counts": {
+     "correct": 2490,
+     "none": 233
+    },
+    "linked": 85105,
+    "linked_pct": 92.13489228104363,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65750
@@ -970,10 +977,6 @@
      "typo": {
       "correct": 2254,
       "none": 187
-     },
-     "helper": {
-      "correct": 2490,
-      "none": 233
      },
      "moved": {
       "correct": 7359,
@@ -1009,11 +1012,14 @@
     "label": "EBT card number plus a birth date on the case",
     "counts": {
      "correct": 84371,
-     "none": 10722
+     "none": 7999
     },
-    "linked_pct": 88.72,
+    "helper_counts": {
+     "none": 2723
+    },
+    "linked": 84371,
+    "linked_pct": 91.34026198982353,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65750
@@ -1021,9 +1027,6 @@
      "typo": {
       "correct": 2233,
       "none": 208
-     },
-     "helper": {
-      "none": 2723
      },
      "moved": {
       "correct": 7359,
@@ -1057,15 +1060,20 @@
     "label": "Card plus birth date; otherwise a one-time code to the phone on the case",
     "counts": {
      "correct": 84371,
-     "code_failed": 2060,
-     "linked_after_code": 8259,
-     "none": 398,
-     "ambiguous": 4,
+     "linked_after_code": 6250,
+     "code_failed": 1579,
+     "none": 166,
+     "ambiguous": 4
+    },
+    "helper_counts": {
+     "code_failed": 481,
+     "linked_after_code": 2009,
+     "none": 232,
      "code_blocked_wrong_case": 1
     },
-    "linked_pct": 97.41,
+    "linked": 90621,
+    "linked_pct": 98.10652809353687,
     "wrong": 0,
-    "wrong_per_100k": 0.0,
     "by_noise": {
      "clean": {
       "correct": 65750
@@ -1075,12 +1083,6 @@
       "linked_after_code": 160,
       "code_failed": 40,
       "none": 8
-     },
-     "helper": {
-      "code_failed": 481,
-      "linked_after_code": 2009,
-      "none": 232,
-      "code_blocked_wrong_case": 1
      },
      "moved": {
       "correct": 7359,
@@ -1123,6 +1125,8 @@
     }
    }
   ],
+  "on_case_users": 92370,
+  "helpers": 2723,
   "wrong_examples": {
    "name_dob_exact": [
     {
@@ -1252,6 +1256,6 @@
    "other_adult": 4598
   },
   "same_name_dob_pairs": 20,
-  "seconds": 45.3
+  "seconds": 42.2
  }
 ]

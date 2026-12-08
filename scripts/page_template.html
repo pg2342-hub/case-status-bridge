@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Case status bridge</title>
-<meta name="description" content="A benefits app prototype that turns a state SNAP case status into one dated next step; card plus birth date, else a one-time code, linked %%CHAIN%% percent of synthetic app users with no wrong links.">
+<meta name="description" content="A benefits app prototype that turns a state SNAP case status into one dated next step; card plus birth date, else a one-time code to the phone on the case, linked %%CHAIN%% percent of synthetic app users on a case.">
 <style>
 /* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
 
@@ -100,7 +100,7 @@
 .api{grid-area:api;border:1px solid var(--rule);border-radius:16px;padding:18px 22px}
 .api p{margin:0 0 10px;font-size:13.5px;color:var(--ink-2)}
 .api pre{margin:0;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
-table.att td:first-child{min-width:12em}
+table.att td:first-child{min-width:10em}
 table.t td.n{white-space:nowrap}
 .op{font-size:11.5px}
 .screen{grid-area:screen;border:1px solid var(--rule);border-radius:16px;background:#fff;box-shadow:0 24px 48px -32px rgb(27 26 23/.35);overflow:hidden}
@@ -148,7 +148,7 @@ table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:
 
 <div class="head">
 <h1>Case status bridge</h1>
-<p class="lead">A prototype of a benefits app that reads a household's SNAP case status from the state and turns it into one next step with a date, in English or Spanish. It runs on Arizona Nutrition Assistance rules, a mock read-only state API, and a test of how to link an app user to the right case.</p>
+<p class="lead">A prototype of a benefits app that reads a household's SNAP case status from the state and turns it into one next step with a date, in English or Spanish. It runs on Arizona Nutrition Assistance rules, a mock read-only state API, and a test of how to link an app user to the right case. Reminders and linking screens are described, not built.</p>
 </div>
 
 <section class="desk" id="tool" aria-label="See a household's next step">
@@ -167,7 +167,7 @@ table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:
       <h3 id="title"></h3>
       <p id="body"></p>
       <div class="cta" id="cta"></div>
-      <div class="out" id="out">Opens the state's own portal or phone line. The app never writes to the case.</div>
+      <div class="out" id="out">Opens the state's own site or phone line. The app never writes to the case.</div>
     </div>
     <div class="ruleline"><b>Rule behind the date.</b> <span id="rule"></span></div>
   </article>
@@ -183,23 +183,23 @@ table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:
 
 <section id="match">
   <h2>Linking a person to their case</h2>
-  <p class="point">Before the app can show any of this, it has to link the person to the right case without opening anyone else's. I built a synthetic caseload at Arizona's scale, <b>%%N_HH%% households</b> (the state had 455,000 families in July 2025 and 235,000 in April 2026), with names drawn from Census and SSA data, had <b>%%N_USERS%% app users</b> type their details with realistic mistakes (nicknames, one of two surnames, typos, replaced cards, moves), and ran six ways of matching.</p>
+  <p class="point">Before the app can show any of this, it has to link the person to the right case without opening anyone else's. I built a synthetic caseload at Arizona's scale, <b>%%N_HH%% households</b> (the state had 455,000 families in July 2025 and 235,000 in April 2026), with names drawn from Census and SSA data. <b>%%N_ONCASE%% app users</b> on a case typed their details with realistic mistakes (nicknames, one of two surnames, typos, replaced cards, moves), and I ran six ways of matching.</p>
   <div class="stats">
-    <div class="stat"><b>%%EXACT%%%</b><span>linked by exact name and birth date. Nicknames and dropped second surnames (%%DROPPED%% people) fall out.</span></div>
+    <div class="stat"><b>%%EXACT%%%</b><span>linked by exact name and birth date. %%EXACTMISS%% people fall out, including %%DROPPED%% who typed one of two surnames and %%NICK%% who typed a nickname.</span></div>
     <div class="stat"><b>%%CHAIN%%%</b><span>linked by the card the app already holds plus a birth date, else a one-time code to the phone on the case (%%CODE%%% needed the code).</span></div>
-    <div class="stat"><b>%%CHAINWRONG%%</b><span>wrong links for that method across three runs (%%TOTALUSERS%% app users). Name-based methods made up to %%WRONGMAX%% per run.</span></div>
+    <div class="stat"><b>%%WRONGMAX%%</b><span>most wrong links in one run for a name-based method, from real same-name, same-birthday collisions. By design, the card and code method can't make one here; shadow testing measures shared cards and stale phones.</span></div>
   </div>
   <div class="chart">
     %%BARS%%
     <div class="bleg"><span><i class="direct"></i>Linked directly</span><span><i class="code"></i>Linked after a code</span><span><i class="miss"></i>Not linked (sent to the phone line)</span><span><i class="wrong"></i>Linked to someone else's case</span></div>
   </div>
-  <p class="note">Fuzzy name matching links almost as many people, but it decides on facts that aren't secret. The table shows who could open a stranger's case under each method. The biggest remaining gap is a phone on the case that no longer works (%%CODEFAIL%%% of app users), which is a question for the agency, not a matching problem.</p>
+  <p class="note">Fuzzy name matching links almost as many people, but it decides on facts that aren't secret. The table shows what each method lets through. Card plus birth date still opens the case for someone who has both, such as an ex-partner, so every new link should be reported to the phone on the case, and the household can unlink. The largest remaining gap is a phone on the case that no longer works (%%CODEFAIL%%% of people on a case); fixing it needs the agency to confirm phones. The %%N_HELPERS%% helpers who aren't on the case (adult children, neighbors) are left out of these rates and go to an authorized-representative path.</p>
   <div class="scroll"><table class="t att"><thead><tr><th>Someone who</th>%%AHEAD%%</tr></thead><tbody>%%AROWS%%</tbody></table></div>
 </section>
 
 <section id="rules">
   <h2>Every date rule, tested</h2>
-  <p class="point">The next step and its date come from published policy, so they can be checked line by line with the agency. These %%NROWS%% cases cover each path, including deadlines that land on a weekend or a state holiday.</p>
+  <p class="point">The next step and its date come from published SNAP (Nutrition Assistance) policy, so they can be checked line by line with the agency. These %%NROWS%% cases cover each step type, including overdue documents, a renewal cap before the period ends, and deadlines that land on a weekend or a state holiday. TANF uses different dates and would come second.</p>
   <div class="scroll"><table class="t"><thead><tr><th>Situation</th><th>Today</th><th>What the household sees</th><th>Due</th></tr></thead><tbody>%%ROWS%%</tbody></table></div>
 </section>
 
@@ -209,7 +209,7 @@ table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:
   <div class="scroll"><table class="t"><thead><tr><th>Piece</th><th>App</th><th>Agency</th></tr></thead><tbody>
   <tr><td>Consent</td><td>Consent screen, unlink button, consent record</td><td>Accepts a consent ID on every call</td></tr>
   <tr><td>Matching</td><td>Sends what the person typed plus the card number it holds</td><td>Matches against open cases; sends the code to the phone on the case</td></tr>
-  <tr><td>Status</td><td>Reads once a day and on app open</td><td>Approval, renewal, mid-year form, document requests, interview, closure dates</td></tr>
+  <tr><td>Status</td><td>Reads once a day and on app open</td><td>Approval, renewal, check-in form, document requests, interview, closure dates</td></tr>
   <tr><td>Next step</td><td>Computes the step and date from published rules</td><td>Confirms the rules match its system</td></tr>
   <tr><td>Words</td><td>English and Spanish templates</td><td>Signs off once per template</td></tr>
   <tr><td>Action</td><td>Links out</td><td>Unchanged: portal, phone line, office</td></tr>
@@ -221,8 +221,9 @@ table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#tool">Next step</a><a href="#match">Linking to a case</a><a href="#rules">Date rules</a><a href="#spec">Who builds what</a></nav>
-  <div><h3>Data</h3><p>Households, case records and card numbers are synthetic. Names come from public Census 2000 surname and SSA first-name tables; Arizona ZIP codes from a public list. Date rules come from the public DES policy manual. Typing error rates, household makeup and phone accuracy are assumptions, listed in data/assumptions.yml. First names use national SSA lists, which likely understate how often names repeat, so real accidental collisions may be higher than the %%PAIRS%% same-name, same-birthday pairs here.</p></div>
+  <div><h3>Data</h3><p>Households, case records and card numbers are synthetic. Names come from Census 2000 surnames (fivethirtyeight/data) and SSA first names by year (hadley/data-baby-names); nicknames from carltonnorthern/nicknames; Arizona ZIP codes from scpike/us-state-county-zip. Date rules come from the public DES policy manual and appeals page. Typing error rates, household makeup and phone accuracy are assumptions, listed in data/assumptions.yml. First names use national SSA lists, which likely understate how often names repeat, so real accidental collisions may be higher than the %%PAIRS%% same-name, same-birthday pairs here.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.11+, PyYAML, rapidfuzz.</p><pre>python3 -m pytest -q
+scripts/fetch_data.sh
 python3 sim/run_match_study.py
 python3 mock_api/server.py</pre></div>
   <div><a class="pill" href="https://github.com/pg2342-hub/case-status-bridge">Code on GitHub</a></div>

@@ -28,9 +28,17 @@ def test_link_status_unlink():
     # wrong birth date with the right card: a code goes to the phone on the case, no link yet
     s, r2 = call(port, "POST", "/v1/match", {"first_name": "Dwayne", "last_name": "Carter", "dob": "1969-02-11",
                                              "ebt_card_number": "6000000000000002", "consent_id": "c1"})
-    assert r2["outcome"] == "code_sent" and "link_token" not in r2
+    assert r2["outcome"] == "check_phone" and "link_token" not in r2
     s, r3 = call(port, "POST", f"/v1/match/{r2['code_session']}/verify", {"code": "246810"})
     assert r3["outcome"] == "linked"
+    # someone not on SNAP gets the same answer as someone who is, and the code never works
+    s, r5 = call(port, "POST", "/v1/match", {"first_name": "Nobody", "last_name": "Here", "dob": "1990-01-01",
+                                             "consent_id": "c1"})
+    assert r5["outcome"] == r2["outcome"] and r5["message"] == r2["message"]
+    for _ in range(3):
+        call(port, "POST", f"/v1/match/{r5['code_session']}/verify", {"code": "246810"})
+    s, r6 = call(port, "POST", f"/v1/match/{r5['code_session']}/verify", {"code": "246810"})
+    assert r6["outcome"] == "failed"
     # no consent, no match
     s, r4 = call(port, "POST", "/v1/match", {"first_name": "A", "last_name": "B", "dob": "1990-01-01"})
     assert s == 400

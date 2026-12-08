@@ -11,8 +11,8 @@ from datetime import date, timedelta
 SOURCES = {
     "renewal": "DES FAA6 The Renewal Process, dbmefaapolicy.azdes.gov/tempsean4staff/FAA6/Renewals.html",
     "mac": "DES FAA6.A02A.01 NA 12 or 24 Month MAC (Revision 50), dbmefaapolicy.azdes.gov",
-    "abawd": "FNS OBBB ABAWD implementation memo; DES notices on work rules (ages 18 to 64, 80 hours a month)",
-    "appeal": "DES notice rights: hearing within 90 days; within 10 days to keep benefits during appeal",
+    "abawd": "FNS OBBB ABAWD implementation memo; DES Nutrition Assistance work rules (ages 18 to 64, 80 hours a month, 3 countable months in 36)",
+    "appeal": "DES Food Assistance appeals page, des.az.gov/services/basic-needs/food-assistance/appeals: hearing within 90 days; within 10 days to keep benefits during the appeal, possibly repaid if DES wins",
     "holidays": "Federal holidays Arizona state offices observe (no Juneteenth); confirm with DES",
 }
 
@@ -73,9 +73,24 @@ def renewal_notice_date(period_end: date) -> date:
     return next_workday_on_or_after(before.replace(day=12))
 
 
-def renewal_due(period_end: date) -> date:
-    """Timely if received by the 15th of the last month of the approval period."""
-    return month_start(period_end).replace(day=15)
+def renewal_due(period_end: date, notice_sent: date | None = None) -> date:
+    """Timely if received within 15 days of the ending notice or by the 15th of the last month,
+    whichever is later (either one makes the renewal timely)."""
+    fifteenth = month_start(period_end).replace(day=15)
+    if notice_sent:
+        return max(fifteenth, notice_sent + timedelta(days=15))
+    return fifteenth
+
+
+def last_workday_on_or_before(d: date) -> date:
+    while not is_workday(d):
+        d -= timedelta(days=1)
+    return d
+
+
+def renewal_verification_cap(period_end: date) -> date:
+    """At renewal, papers are due no later than one workday before the last workday of the period."""
+    return last_workday_on_or_before(last_workday_on_or_before(period_end) - timedelta(days=1))
 
 
 def reopen_deadline_after_end(period_end: date) -> date:
@@ -85,9 +100,13 @@ def reopen_deadline_after_end(period_end: date) -> date:
 
 # --- Verification (F011 request) ---------------------------------------------
 
-def verification_due(request_date: date) -> date:
-    """Ten calendar days; moves to the next workday if day ten is a weekend or holiday."""
-    return next_workday_on_or_after(request_date + timedelta(days=10))
+def verification_due(request_date: date, period_end: date | None = None, at_renewal: bool = False) -> date:
+    """Ten calendar days; moves to the next workday if day ten is a weekend or holiday.
+    During a renewal the date can't be later than the renewal cap above."""
+    due = next_workday_on_or_after(request_date + timedelta(days=10))
+    if at_renewal and period_end:
+        due = min(due, renewal_verification_cap(period_end))
+    return due
 
 
 # --- Mid Approval Contact (FAA6.A02A.01) -------------------------------------
@@ -118,8 +137,16 @@ def mac_auto_close(period_start: date, length_months: int) -> date | None:
     return nth_month(period_start, m + 1).replace(day=23)
 
 
-def mac_reinstate_deadline(closure_date: date) -> date:
-    return closure_date + timedelta(days=30)
+def mac_closure_effective(run_date: date) -> date:
+    """The auto-close runs on the 23rd; benefits stop effective the first of the following month."""
+    return add_months(month_start(run_date), 1)
+
+
+def mac_reinstate_deadline(run_date: date) -> date:
+    """30 calendar days, counted from the effective date of closure. The policy page also says
+    'date of closure' in one place; this reading is the one that never tells a household to
+    reapply too early. Open question for the agency (docs/integration_spec.md)."""
+    return mac_closure_effective(run_date) + timedelta(days=30)
 
 
 # --- Notices of adverse action -----------------------------------------------

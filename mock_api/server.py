@@ -24,7 +24,20 @@ for key, name, dob, card, today, case in PERSONAS:
 LINKS, CODES = {}, {}
 
 
+MAX_TRIES = 3
+SAME = {"outcome": "check_phone",
+        "message": "If we found one case that matches, we sent a code to the phone on that case."}
+
+
+def _code_session(key):
+    sess = secrets.token_urlsafe(8)
+    CODES[sess] = {"key": key, "tries": 0}
+    return sess
+
+
 def match(body):
+    """Linked at once on card + a birth date on the case. Every other outcome (code sent, not found,
+    two possible cases) gets the same answer, so a lookup never reveals whether someone is on SNAP."""
     if not body.get("consent_id"):
         return 400, {"error": "consent_id required"}
     for key, c in CASES.items():
@@ -33,16 +46,24 @@ def match(body):
                 tok = secrets.token_urlsafe(12)
                 LINKS[tok] = key
                 return 200, {"outcome": "linked", "link_token": tok}
-            sess = secrets.token_urlsafe(8)
-            CODES[sess] = key
-            return 200, {"outcome": "code_sent", "code_session": sess}
+            return 200, {**SAME, "code_session": _code_session(key)}
     hits = [k for k, c in CASES.items() if c["dob"] == body.get("dob")
             and norm(body.get("last_name", "")) in norm(c["name"]).split()]
-    if len(hits) == 1:
-        sess = secrets.token_urlsafe(8)
-        CODES[sess] = hits[0]
-        return 200, {"outcome": "code_sent", "code_session": sess}
-    return 200, {"outcome": "ambiguous" if hits else "not_found"}
+    # A session id comes back either way; it only works if a code really went out.
+    return 200, {**SAME, "code_session": _code_session(hits[0] if len(hits) == 1 else None)}
+
+
+def verify(sess, code):
+    s = CODES.get(sess)
+    if not s or s["tries"] >= MAX_TRIES:
+        return {"outcome": "failed", "next": "call the phone line"}
+    s["tries"] += 1
+    if s["key"] and code == CASES[s["key"]]["phone_code"]:
+        tok = secrets.token_urlsafe(12)
+        LINKS[tok] = s["key"]
+        CODES.pop(sess)
+        return {"outcome": "linked", "link_token": tok}
+    return {"outcome": "failed", "tries_left": MAX_TRIES - s["tries"]}
 
 
 class H(BaseHTTPRequestHandler):
@@ -59,12 +80,7 @@ class H(BaseHTTPRequestHandler):
         if parts == ["v1", "match"]:
             return self._send(*match(body))
         if len(parts) == 4 and parts[:2] == ["v1", "match"] and parts[3] == "verify":
-            key = CODES.get(parts[2])
-            if key and body.get("code") == CASES[key]["phone_code"]:
-                tok = secrets.token_urlsafe(12)
-                LINKS[tok] = key
-                return self._send(200, {"outcome": "linked", "link_token": tok})
-            return self._send(200, {"outcome": "failed"})
+            return self._send(200, verify(parts[2], body.get("code")))
         self._send(404, {"error": "not found"})
 
     def do_GET(self):
@@ -73,7 +89,8 @@ class H(BaseHTTPRequestHandler):
             key = LINKS.get(parts[2])
             if not key:
                 return self._send(410, {"error": "link not active"})
-            return self._send(200, {"case_ref": parts[2][:6], "program": "NA", **CASES[key]["case"],
+            ref = "c-" + __import__("hashlib").sha256(("app:" + key).encode()).hexdigest()[:10]
+            return self._send(200, {"case_ref": ref, "program": "NA", **CASES[key]["case"],
                                     "as_of": date.today().isoformat() + "T06:00:00Z"})
         self._send(404, {"error": "not found"})
 

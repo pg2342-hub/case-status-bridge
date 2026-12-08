@@ -34,3 +34,13 @@ card:
 
 step_up:
   phone_on_case_still_works: 0.80 # one-time code to the phone on the state record reaches the user
+
+# Built into the simulation rather than drawn as rates (stated so nobody mistakes them for findings):
+#  - every app user has the household's card number saved, typed correctly; card numbers are unique per case
+#  - an old card number is never reissued to another household
+#  - whether the phone on the case works is independent of everything else
+#  - a one-time code can only reach the phone on the case it was sent for
+#  So the recommended method cannot link anyone to a stranger's case in this study. Shared or mistyped cards and
+#  wrong phones on record are what would cause that in real data, and shadow testing measures them.
+#  ZIP is generated (people move) but no method in the study uses it.
+#  Helpers who are not on the case are reported separately and never counted as linked.

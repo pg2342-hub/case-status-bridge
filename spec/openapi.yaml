@@ -38,17 +38,19 @@ components:
       properties:
         outcome:
           type: string
-          enum: [linked, code_sent, not_found, ambiguous]
+          enum: [linked, check_phone]
           description: >
-            linked when the card number and a birth date on the case agree; code_sent when only
-            a weaker match narrows to one case (a one-time code goes to the phone on the case,
-            never to a number the app supplies); not_found and ambiguous never reveal whether a case exists.
+            linked when the card number and a birth date on the case agree. Every other outcome
+            (a weaker match narrowed to one case and a code went to the phone on that case, no match,
+            two possible cases) returns check_phone with the same message, so a lookup never reveals
+            whether someone is on SNAP. The code goes only to the phone on the case, never to a number
+            the app supplies.
         link_token: {type: string, description: Present only when outcome is linked}
-        code_session: {type: string, description: Present only when outcome is code_sent}
+        code_session: {type: string, description: Returned with check_phone in every case; it only verifies if a code really went out}
     CaseStatus:
       type: object
       properties:
-        case_ref: {type: string, description: Opaque per-app reference, not the state case number}
+        case_ref: {type: string, description: Opaque reference, stable per case for this app, never the state case number}
         program: {type: string, enum: [NA]}
         approval:
           type: object
@@ -115,6 +117,7 @@ paths:
               schema: {$ref: '#/components/schemas/MatchResult'}
   /v1/match/{code_session}/verify:
     post:
+      security: [{appClient: [match.request]}]
       summary: Confirm the one-time code the person received on the phone listed on their case
       parameters:
         - {name: code_session, in: path, required: true, schema: {type: string}}
