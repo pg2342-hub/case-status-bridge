@@ -1,6 +1,6 @@
 # Everything the identity-match study assumes. Public facts carry a source;
 # everything else is an assumption, picked to be plausible and easy to change.
-households: 380000          # 775,813 Arizona recipients (DES October count, reported by KJZZ 2025-11-28) / about 2 people per household (assumption)
+households: 380000          # a caseload at Arizona's scale: 455,000 families in July 2025 and 235,000 in April 2026 (DES data via azfamily, 2026-05-27); a larger caseload makes accidental collisions more likely, so this sits toward the high end
 app_share: 0.25             # 1 in 4 SNAP households use the app (public figure from the app's state page)
 seed: 20261208
 

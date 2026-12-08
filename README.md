@@ -8,7 +8,7 @@ It also answers the question every integration like this hits first: how do you 
 
 ## What it found
 
-On a statewide synthetic caseload (380,000 households, names drawn from Census and SSA tables, 94,924 app users typing with realistic mistakes):
+On a synthetic caseload at Arizona's scale (380,000 households, between the state's 455,000 families in July 2025 and 235,000 in April 2026; names drawn from Census and SSA tables, 94,924 app users typing with realistic mistakes):
 
 | Method | Linked to own case | Wrong links (3 runs) | Opened by someone who knows the name and birth date |
 |---|---|---|---|
