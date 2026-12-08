@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: Case status bridge (mock state API)
+  version: 0.1.0
+  description: >
+    A read-only API a state SNAP agency could expose so a benefits app can show a household
+    its case status and the one next step. Modeled on Arizona Nutrition Assistance rules
+    (renewal, mid approval contact, verification requests, adverse action notices).
+    Nothing here writes to the state system. All data served by the mock is synthetic.
+servers:
+  - url: http://localhost:8787
+security:
+  - appClient: []
+components:
+  securitySchemes:
+    appClient:
+      type: oauth2
+      description: Client-credentials token issued by the agency to the app; every call also carries a link token.
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes:
+            case.status.read: Read status, dates and open tasks for a linked case
+            match.request: Ask whether a person matches one open case
+  schemas:
+    MatchRequest:
+      type: object
+      required: [first_name, last_name, dob, consent_id]
+      properties:
+        first_name: {type: string}
+        last_name: {type: string}
+        dob: {type: string, format: date}
+        zip: {type: string}
+        ebt_card_number: {type: string, description: Card number the app already holds for balance checks}
+        consent_id: {type: string, description: ID of the consent screen the person accepted, with timestamp}
+    MatchResult:
+      type: object
+      properties:
+        outcome:
+          type: string
+          enum: [linked, code_sent, not_found, ambiguous]
+          description: >
+            linked when the card number and a birth date on the case agree; code_sent when only
+            a weaker match narrows to one case (a one-time code goes to the phone on the case,
+            never to a number the app supplies); not_found and ambiguous never reveal whether a case exists.
+        link_token: {type: string, description: Present only when outcome is linked}
+        code_session: {type: string, description: Present only when outcome is code_sent}
+    CaseStatus:
+      type: object
+      properties:
+        case_ref: {type: string, description: Opaque per-app reference, not the state case number}
+        program: {type: string, enum: [NA]}
+        approval:
+          type: object
+          properties:
+            start: {type: string, format: date}
+            end: {type: string, format: date}
+            length_months: {type: integer, enum: [5, 12, 24, 36]}
+        renewal:
+          type: object
+          properties:
+            notice_sent: {type: [string, "null"], format: date}
+            received: {type: [string, "null"], format: date}
+            interview:
+              type: object
+              properties:
+                status: {type: string, enum: [none, scheduled, completed, missed]}
+                appointment: {type: [string, "null"], format: date}
+        mac:
+          type: object
+          properties:
+            first_notice: {type: [string, "null"], format: date}
+            second_notice: {type: [string, "null"], format: date}
+            returned: {type: [string, "null"], format: date}
+        verifications:
+          type: array
+          items:
+            type: object
+            properties:
+              requested: {type: string, format: date}
+              items: {type: array, items: {type: string, enum: [pay_stubs, rent_receipt, utility_bill, id, childcare_cost, medical_cost]}}
+              received: {type: boolean}
+        adverse_action:
+          type: [object, "null"]
+          properties:
+            notice_date: {type: string, format: date}
+            amount_before: {type: number}
+            amount_after: {type: number}
+        abawd:
+          type: object
+          properties:
+            subject: {type: boolean}
+            countable_months_used: {type: integer, minimum: 0, maximum: 3}
+            exemption: {type: [string, "null"]}
+        closure:
+          type: [object, "null"]
+          properties:
+            date: {type: string, format: date}
+            reason: {type: string, enum: [mac_no_response, renewal_not_completed, other]}
+        as_of: {type: string, format: date-time, description: When the state system last updated this record}
+paths:
+  /v1/match:
+    post:
+      summary: Link an app user to one open case
+      security: [{appClient: [match.request]}]
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MatchRequest'}
+      responses:
+        '200':
+          description: Match outcome. Same response time for every outcome.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MatchResult'}
+  /v1/match/{code_session}/verify:
+    post:
+      summary: Confirm the one-time code the person received on the phone listed on their case
+      parameters:
+        - {name: code_session, in: path, required: true, schema: {type: string}}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {code: {type: string}}}
+      responses:
+        '200':
+          description: linked with a link_token, or failed (three tries, then the person is sent to the phone line)
+  /v1/cases/{link_token}/status:
+    get:
+      summary: Current status for a linked case
+      security: [{appClient: [case.status.read]}]
+      parameters:
+        - {name: link_token, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CaseStatus'}
+        '410':
+          description: The person revoked consent, or the case closed more than 30 days ago
+  /v1/links/{link_token}:
+    delete:
+      summary: The person unlinks from inside the app; the agency stops serving data on that token
+      parameters:
+        - {name: link_token, in: path, required: true, schema: {type: string}}
+      responses:
+        '204': {description: Unlinked}

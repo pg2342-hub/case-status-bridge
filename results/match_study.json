@@ -1,0 +1,1257 @@
+[
+ {
+  "households": 380000,
+  "app_users": 94924,
+  "seed": 20261208,
+  "strategies": [
+   {
+    "key": "name_dob_exact",
+    "label": "Name and birth date, exact",
+    "counts": {
+     "correct": 79162,
+     "none": 15754,
+     "ambiguous": 8
+    },
+    "linked_pct": 83.4,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65442,
+      "ambiguous": 7
+     },
+     "moved": {
+      "correct": 7863
+     },
+     "nickname": {
+      "none": 3514
+     },
+     "dropped_second_surname": {
+      "none": 4420
+     },
+     "helper": {
+      "none": 2970
+     },
+     "card_replaced": {
+      "correct": 5785,
+      "ambiguous": 1
+     },
+     "surname_changed": {
+      "none": 1785,
+      "correct": 3
+     },
+     "typo": {
+      "none": 2428,
+      "correct": 69
+     },
+     "dob_swapped": {
+      "none": 275
+     },
+     "dob_year": {
+      "none": 362
+     }
+    }
+   },
+   {
+    "key": "name_dob_normalized",
+    "label": "Name and birth date, cleaned up (accents, nicknames, two surnames)",
+    "counts": {
+     "correct": 86700,
+     "none": 8213,
+     "ambiguous": 11
+    },
+    "linked_pct": 91.34,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65440,
+      "ambiguous": 9
+     },
+     "moved": {
+      "correct": 7862,
+      "ambiguous": 1
+     },
+     "nickname": {
+      "correct": 3372,
+      "none": 142
+     },
+     "dropped_second_surname": {
+      "correct": 4153,
+      "none": 267
+     },
+     "helper": {
+      "none": 2970
+     },
+     "card_replaced": {
+      "correct": 5785,
+      "ambiguous": 1
+     },
+     "surname_changed": {
+      "none": 1784,
+      "correct": 4
+     },
+     "typo": {
+      "none": 2413,
+      "correct": 84
+     },
+     "dob_swapped": {
+      "none": 275
+     },
+     "dob_year": {
+      "none": 362
+     }
+    }
+   },
+   {
+    "key": "name_dob_fuzzy",
+    "label": "Name and birth date, fuzzy (spelling and swapped day/month)",
+    "counts": {
+     "correct": 89416,
+     "none": 5457,
+     "ambiguous": 51
+    },
+    "linked_pct": 94.2,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65411,
+      "ambiguous": 38
+     },
+     "moved": {
+      "correct": 7860,
+      "ambiguous": 3
+     },
+     "nickname": {
+      "correct": 3444,
+      "none": 68,
+      "ambiguous": 2
+     },
+     "dropped_second_surname": {
+      "correct": 4281,
+      "none": 136,
+      "ambiguous": 3
+     },
+     "helper": {
+      "none": 2970
+     },
+     "card_replaced": {
+      "correct": 5781,
+      "ambiguous": 5
+     },
+     "surname_changed": {
+      "none": 1783,
+      "correct": 5
+     },
+     "typo": {
+      "none": 138,
+      "correct": 2359
+     },
+     "dob_swapped": {
+      "correct": 275
+     },
+     "dob_year": {
+      "none": 362
+     }
+    }
+   },
+   {
+    "key": "card_only",
+    "label": "EBT card number only",
+    "counts": {
+     "correct": 87188,
+     "none": 7736
+    },
+    "linked_pct": 91.85,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65449
+     },
+     "moved": {
+      "correct": 7214,
+      "none": 649
+     },
+     "nickname": {
+      "correct": 3203,
+      "none": 311
+     },
+     "dropped_second_surname": {
+      "correct": 4071,
+      "none": 349
+     },
+     "helper": {
+      "correct": 2747,
+      "none": 223
+     },
+     "card_replaced": {
+      "none": 5786
+     },
+     "surname_changed": {
+      "correct": 1644,
+      "none": 144
+     },
+     "typo": {
+      "correct": 2276,
+      "none": 221
+     },
+     "dob_swapped": {
+      "none": 20,
+      "correct": 255
+     },
+     "dob_year": {
+      "correct": 329,
+      "none": 33
+     }
+    }
+   },
+   {
+    "key": "card_dob",
+    "label": "EBT card number plus a birth date on the case",
+    "counts": {
+     "correct": 83766,
+     "none": 11158
+    },
+    "linked_pct": 88.25,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65449
+     },
+     "moved": {
+      "correct": 7214,
+      "none": 649
+     },
+     "nickname": {
+      "correct": 3178,
+      "none": 336
+     },
+     "dropped_second_surname": {
+      "correct": 4035,
+      "none": 385
+     },
+     "helper": {
+      "none": 2970
+     },
+     "card_replaced": {
+      "none": 5786
+     },
+     "surname_changed": {
+      "correct": 1634,
+      "none": 154
+     },
+     "typo": {
+      "correct": 2256,
+      "none": 241
+     },
+     "dob_swapped": {
+      "none": 275
+     },
+     "dob_year": {
+      "none": 362
+     }
+    }
+   },
+   {
+    "key": "chain",
+    "label": "Card plus birth date; otherwise a one-time code to the phone on the case",
+    "counts": {
+     "correct": 83766,
+     "linked_after_code": 8549,
+     "none": 438,
+     "code_failed": 2166,
+     "ambiguous": 5
+    },
+    "linked_pct": 97.25,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65449
+     },
+     "moved": {
+      "correct": 7214,
+      "linked_after_code": 510,
+      "code_failed": 139
+     },
+     "nickname": {
+      "correct": 3178,
+      "none": 7,
+      "linked_after_code": 258,
+      "code_failed": 71
+     },
+     "dropped_second_surname": {
+      "correct": 4035,
+      "linked_after_code": 305,
+      "none": 15,
+      "code_failed": 65
+     },
+     "helper": {
+      "linked_after_code": 2187,
+      "none": 223,
+      "code_failed": 560
+     },
+     "card_replaced": {
+      "linked_after_code": 4633,
+      "code_failed": 1148,
+      "ambiguous": 5
+     },
+     "surname_changed": {
+      "correct": 1634,
+      "none": 144,
+      "linked_after_code": 6,
+      "code_failed": 4
+     },
+     "typo": {
+      "correct": 2256,
+      "linked_after_code": 179,
+      "code_failed": 46,
+      "none": 16
+     },
+     "dob_swapped": {
+      "code_failed": 58,
+      "linked_after_code": 217
+     },
+     "dob_year": {
+      "linked_after_code": 254,
+      "none": 33,
+      "code_failed": 75
+     }
+    }
+   }
+  ],
+  "wrong_examples": {},
+  "attacks": {
+   "knows_name_and_birthday": {
+    "name_dob_exact": true,
+    "name_dob_normalized": true,
+    "name_dob_fuzzy": true,
+    "card_only": false,
+    "card_dob": false,
+    "chain": false
+   },
+   "has_skimmed_card_number": {
+    "name_dob_exact": false,
+    "name_dob_normalized": false,
+    "name_dob_fuzzy": false,
+    "card_only": true,
+    "card_dob": false,
+    "chain": false
+   },
+   "has_card_and_birthday": {
+    "name_dob_exact": true,
+    "name_dob_normalized": true,
+    "name_dob_fuzzy": true,
+    "card_only": true,
+    "card_dob": true,
+    "chain": true
+   }
+  },
+  "attack_labels": {
+   "knows_name_and_birthday": "Knows the person's name and birth date (a relative, an ex-partner, a data broker)",
+   "has_skimmed_card_number": "Has the card number from a skimmer, but not the birth date",
+   "has_card_and_birthday": "Has the card number and the birth date, but not the phone"
+  },
+  "noise_counts": {
+   "moved": 9443,
+   "nickname": 3778,
+   "dropped_second_surname": 4420,
+   "card_replaced": 7736,
+   "surname_changed": 1887,
+   "typo": 2805,
+   "dob_swapped": 317,
+   "dob_year": 425
+  },
+  "roles": {
+   "head": 87409,
+   "helper": 2970,
+   "other_adult": 4545
+  },
+  "same_name_dob_pairs": 19,
+  "seconds": 43.5
+ },
+ {
+  "households": 380000,
+  "app_users": 94983,
+  "seed": 7,
+  "strategies": [
+   {
+    "key": "name_dob_exact",
+    "label": "Name and birth date, exact",
+    "counts": {
+     "correct": 79268,
+     "none": 15708,
+     "ambiguous": 6,
+     "wrong": 1
+    },
+    "linked_pct": 83.45,
+    "wrong": 1,
+    "wrong_per_100k": 1.1,
+    "by_noise": {
+     "clean": {
+      "correct": 65473,
+      "ambiguous": 6
+     },
+     "helper": {
+      "none": 2925
+     },
+     "moved": {
+      "correct": 8014
+     },
+     "dropped_second_surname": {
+      "none": 4479,
+      "wrong": 1
+     },
+     "card_replaced": {
+      "correct": 5708
+     },
+     "nickname": {
+      "none": 3532
+     },
+     "dob_swapped": {
+      "none": 311
+     },
+     "typo": {
+      "none": 2361,
+      "correct": 68
+     },
+     "surname_changed": {
+      "none": 1731,
+      "correct": 5
+     },
+     "dob_year": {
+      "none": 369
+     }
+    }
+   },
+   {
+    "key": "name_dob_normalized",
+    "label": "Name and birth date, cleaned up (accents, nicknames, two surnames)",
+    "counts": {
+     "correct": 86865,
+     "none": 8103,
+     "ambiguous": 15
+    },
+    "linked_pct": 91.45,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65468,
+      "ambiguous": 11
+     },
+     "helper": {
+      "none": 2925
+     },
+     "moved": {
+      "correct": 8014
+     },
+     "dropped_second_surname": {
+      "correct": 4197,
+      "none": 281,
+      "ambiguous": 2
+     },
+     "card_replaced": {
+      "correct": 5708
+     },
+     "nickname": {
+      "correct": 3393,
+      "none": 137,
+      "ambiguous": 2
+     },
+     "dob_swapped": {
+      "none": 311
+     },
+     "typo": {
+      "none": 2351,
+      "correct": 78
+     },
+     "surname_changed": {
+      "none": 1729,
+      "correct": 7
+     },
+     "dob_year": {
+      "none": 369
+     }
+    }
+   },
+   {
+    "key": "name_dob_fuzzy",
+    "label": "Name and birth date, fuzzy (spelling and swapped day/month)",
+    "counts": {
+     "correct": 89589,
+     "none": 5348,
+     "ambiguous": 44,
+     "wrong": 2
+    },
+    "linked_pct": 94.32,
+    "wrong": 2,
+    "wrong_per_100k": 2.1,
+    "by_noise": {
+     "clean": {
+      "correct": 65450,
+      "ambiguous": 29
+     },
+     "helper": {
+      "none": 2923,
+      "wrong": 2
+     },
+     "moved": {
+      "correct": 8013,
+      "ambiguous": 1
+     },
+     "dropped_second_surname": {
+      "correct": 4349,
+      "none": 126,
+      "ambiguous": 5
+     },
+     "card_replaced": {
+      "correct": 5706,
+      "ambiguous": 2
+     },
+     "nickname": {
+      "correct": 3454,
+      "none": 73,
+      "ambiguous": 5
+     },
+     "dob_swapped": {
+      "correct": 311
+     },
+     "typo": {
+      "correct": 2298,
+      "none": 129,
+      "ambiguous": 2
+     },
+     "surname_changed": {
+      "none": 1728,
+      "correct": 8
+     },
+     "dob_year": {
+      "none": 369
+     }
+    }
+   },
+   {
+    "key": "card_only",
+    "label": "EBT card number only",
+    "counts": {
+     "correct": 87301,
+     "none": 7682
+    },
+    "linked_pct": 91.91,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65479
+     },
+     "helper": {
+      "none": 226,
+      "correct": 2699
+     },
+     "moved": {
+      "correct": 7332,
+      "none": 682
+     },
+     "dropped_second_surname": {
+      "correct": 4100,
+      "none": 380
+     },
+     "card_replaced": {
+      "none": 5708
+     },
+     "nickname": {
+      "correct": 3256,
+      "none": 276
+     },
+     "dob_swapped": {
+      "correct": 294,
+      "none": 17
+     },
+     "typo": {
+      "correct": 2228,
+      "none": 201
+     },
+     "surname_changed": {
+      "correct": 1570,
+      "none": 166
+     },
+     "dob_year": {
+      "correct": 343,
+      "none": 26
+     }
+    }
+   },
+   {
+    "key": "card_dob",
+    "label": "EBT card number plus a birth date on the case",
+    "counts": {
+     "correct": 83852,
+     "none": 11131
+    },
+    "linked_pct": 88.28,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65479
+     },
+     "helper": {
+      "none": 2924,
+      "correct": 1
+     },
+     "moved": {
+      "correct": 7332,
+      "none": 682
+     },
+     "dropped_second_surname": {
+      "correct": 4056,
+      "none": 424
+     },
+     "card_replaced": {
+      "none": 5708
+     },
+     "nickname": {
+      "correct": 3221,
+      "none": 311
+     },
+     "dob_swapped": {
+      "none": 311
+     },
+     "typo": {
+      "correct": 2214,
+      "none": 215
+     },
+     "surname_changed": {
+      "correct": 1549,
+      "none": 187
+     },
+     "dob_year": {
+      "none": 369
+     }
+    }
+   },
+   {
+    "key": "chain",
+    "label": "Card plus birth date; otherwise a one-time code to the phone on the case",
+    "counts": {
+     "correct": 83852,
+     "none": 448,
+     "linked_after_code": 8477,
+     "code_failed": 2201,
+     "ambiguous": 5
+    },
+    "linked_pct": 97.21,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65479
+     },
+     "helper": {
+      "none": 226,
+      "linked_after_code": 2168,
+      "code_failed": 530,
+      "correct": 1
+     },
+     "moved": {
+      "correct": 7332,
+      "linked_after_code": 569,
+      "code_failed": 113
+     },
+     "dropped_second_surname": {
+      "correct": 4056,
+      "linked_after_code": 325,
+      "code_failed": 85,
+      "none": 11,
+      "ambiguous": 3
+     },
+     "card_replaced": {
+      "code_failed": 1211,
+      "linked_after_code": 4495,
+      "ambiguous": 2
+     },
+     "nickname": {
+      "correct": 3221,
+      "linked_after_code": 244,
+      "code_failed": 62,
+      "none": 5
+     },
+     "dob_swapped": {
+      "linked_after_code": 243,
+      "code_failed": 68
+     },
+     "typo": {
+      "correct": 2214,
+      "code_failed": 45,
+      "none": 15,
+      "linked_after_code": 155
+     },
+     "surname_changed": {
+      "correct": 1549,
+      "none": 165,
+      "linked_after_code": 17,
+      "code_failed": 5
+     },
+     "dob_year": {
+      "linked_after_code": 261,
+      "code_failed": 82,
+      "none": 26
+     }
+    }
+   }
+  ],
+  "wrong_examples": {
+   "name_dob_exact": [
+    {
+     "typed": "Samantha Flores 1994-05-30",
+     "noise": [
+      "dropped_second_surname"
+     ],
+     "linked_to": [
+      "Samantha Flores 1994-05-30"
+     ]
+    }
+   ],
+   "name_dob_fuzzy": [
+    {
+     "typed": "Addison Rodriguez 2006-08-26",
+     "noise": [],
+     "linked_to": [
+      "Madison Rodriguez Garcia 2006-08-26",
+      "Luke Rodriguez 2003-02-26"
+     ]
+    },
+    {
+     "typed": "Jake Gomez 1994-11-01",
+     "noise": [],
+     "linked_to": [
+      "Christopher Alvarado 1995-10-28",
+      "Jacob Lang Gomez 1994-01-11"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "knows_name_and_birthday": {
+    "name_dob_exact": true,
+    "name_dob_normalized": true,
+    "name_dob_fuzzy": true,
+    "card_only": false,
+    "card_dob": false,
+    "chain": false
+   },
+   "has_skimmed_card_number": {
+    "name_dob_exact": false,
+    "name_dob_normalized": false,
+    "name_dob_fuzzy": false,
+    "card_only": true,
+    "card_dob": false,
+    "chain": false
+   },
+   "has_card_and_birthday": {
+    "name_dob_exact": true,
+    "name_dob_normalized": true,
+    "name_dob_fuzzy": true,
+    "card_only": true,
+    "card_dob": true,
+    "chain": true
+   }
+  },
+  "attack_labels": {
+   "knows_name_and_birthday": "Knows the person's name and birth date (a relative, an ex-partner, a data broker)",
+   "has_skimmed_card_number": "Has the card number from a skimmer, but not the birth date",
+   "has_card_and_birthday": "Has the card number and the birth date, but not the phone"
+  },
+  "noise_counts": {
+   "card_replaced": 7682,
+   "moved": 9632,
+   "dropped_second_surname": 4480,
+   "nickname": 3784,
+   "dob_swapped": 365,
+   "typo": 2728,
+   "surname_changed": 1828,
+   "dob_year": 437
+  },
+  "roles": {
+   "head": 87479,
+   "helper": 2925,
+   "other_adult": 4579
+  },
+  "same_name_dob_pairs": 22,
+  "seconds": 44.7
+ },
+ {
+  "households": 380000,
+  "app_users": 95093,
+  "seed": 99,
+  "strategies": [
+   {
+    "key": "name_dob_exact",
+    "label": "Name and birth date, exact",
+    "counts": {
+     "correct": 79483,
+     "none": 15601,
+     "wrong": 3,
+     "ambiguous": 6
+    },
+    "linked_pct": 83.58,
+    "wrong": 3,
+    "wrong_per_100k": 3.2,
+    "by_noise": {
+     "clean": {
+      "correct": 65745,
+      "ambiguous": 5
+     },
+     "typo": {
+      "none": 2363,
+      "correct": 78
+     },
+     "helper": {
+      "none": 2722,
+      "wrong": 1
+     },
+     "moved": {
+      "correct": 8052
+     },
+     "dropped_second_surname": {
+      "none": 4449,
+      "wrong": 1
+     },
+     "card_replaced": {
+      "correct": 5605,
+      "ambiguous": 1
+     },
+     "surname_changed": {
+      "none": 1713,
+      "wrong": 1,
+      "correct": 2
+     },
+     "nickname": {
+      "none": 3663,
+      "correct": 1
+     },
+     "dob_swapped": {
+      "none": 279
+     },
+     "dob_year": {
+      "none": 412
+     }
+    }
+   },
+   {
+    "key": "name_dob_normalized",
+    "label": "Name and birth date, cleaned up (accents, nicknames, two surnames)",
+    "counts": {
+     "correct": 87228,
+     "none": 7853,
+     "ambiguous": 10,
+     "wrong": 2
+    },
+    "linked_pct": 91.73,
+    "wrong": 2,
+    "wrong_per_100k": 2.1,
+    "by_noise": {
+     "clean": {
+      "correct": 65744,
+      "ambiguous": 6
+     },
+     "typo": {
+      "none": 2352,
+      "correct": 89
+     },
+     "helper": {
+      "none": 2722,
+      "wrong": 1
+     },
+     "moved": {
+      "correct": 8051,
+      "ambiguous": 1
+     },
+     "dropped_second_surname": {
+      "none": 244,
+      "correct": 4204,
+      "ambiguous": 2
+     },
+     "card_replaced": {
+      "correct": 5605,
+      "ambiguous": 1
+     },
+     "surname_changed": {
+      "none": 1713,
+      "wrong": 1,
+      "correct": 2
+     },
+     "nickname": {
+      "correct": 3533,
+      "none": 131
+     },
+     "dob_swapped": {
+      "none": 279
+     },
+     "dob_year": {
+      "none": 412
+     }
+    }
+   },
+   {
+    "key": "name_dob_fuzzy",
+    "label": "Name and birth date, fuzzy (spelling and swapped day/month)",
+    "counts": {
+     "correct": 89866,
+     "none": 5190,
+     "ambiguous": 34,
+     "wrong": 3
+    },
+    "linked_pct": 94.5,
+    "wrong": 3,
+    "wrong_per_100k": 3.2,
+    "by_noise": {
+     "clean": {
+      "correct": 65730,
+      "ambiguous": 20
+     },
+     "typo": {
+      "correct": 2300,
+      "none": 141
+     },
+     "helper": {
+      "none": 2721,
+      "wrong": 2
+     },
+     "moved": {
+      "correct": 8047,
+      "ambiguous": 5
+     },
+     "dropped_second_surname": {
+      "correct": 4318,
+      "none": 127,
+      "ambiguous": 5
+     },
+     "card_replaced": {
+      "correct": 5603,
+      "ambiguous": 3
+     },
+     "surname_changed": {
+      "none": 1712,
+      "wrong": 1,
+      "correct": 3
+     },
+     "nickname": {
+      "correct": 3587,
+      "none": 77
+     },
+     "dob_swapped": {
+      "correct": 278,
+      "ambiguous": 1
+     },
+     "dob_year": {
+      "none": 412
+     }
+    }
+   },
+   {
+    "key": "card_only",
+    "label": "EBT card number only",
+    "counts": {
+     "correct": 87595,
+     "none": 7498
+    },
+    "linked_pct": 92.12,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65750
+     },
+     "typo": {
+      "correct": 2254,
+      "none": 187
+     },
+     "helper": {
+      "correct": 2490,
+      "none": 233
+     },
+     "moved": {
+      "correct": 7359,
+      "none": 693
+     },
+     "dropped_second_surname": {
+      "correct": 4114,
+      "none": 336
+     },
+     "card_replaced": {
+      "none": 5606
+     },
+     "surname_changed": {
+      "correct": 1601,
+      "none": 115
+     },
+     "nickname": {
+      "correct": 3383,
+      "none": 281
+     },
+     "dob_swapped": {
+      "correct": 260,
+      "none": 19
+     },
+     "dob_year": {
+      "correct": 384,
+      "none": 28
+     }
+    }
+   },
+   {
+    "key": "card_dob",
+    "label": "EBT card number plus a birth date on the case",
+    "counts": {
+     "correct": 84371,
+     "none": 10722
+    },
+    "linked_pct": 88.72,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65750
+     },
+     "typo": {
+      "correct": 2233,
+      "none": 208
+     },
+     "helper": {
+      "none": 2723
+     },
+     "moved": {
+      "correct": 7359,
+      "none": 693
+     },
+     "dropped_second_surname": {
+      "correct": 4084,
+      "none": 366
+     },
+     "card_replaced": {
+      "none": 5606
+     },
+     "surname_changed": {
+      "correct": 1589,
+      "none": 127
+     },
+     "nickname": {
+      "correct": 3356,
+      "none": 308
+     },
+     "dob_swapped": {
+      "none": 279
+     },
+     "dob_year": {
+      "none": 412
+     }
+    }
+   },
+   {
+    "key": "chain",
+    "label": "Card plus birth date; otherwise a one-time code to the phone on the case",
+    "counts": {
+     "correct": 84371,
+     "code_failed": 2060,
+     "linked_after_code": 8259,
+     "none": 398,
+     "ambiguous": 4,
+     "code_blocked_wrong_case": 1
+    },
+    "linked_pct": 97.41,
+    "wrong": 0,
+    "wrong_per_100k": 0.0,
+    "by_noise": {
+     "clean": {
+      "correct": 65750
+     },
+     "typo": {
+      "correct": 2233,
+      "linked_after_code": 160,
+      "code_failed": 40,
+      "none": 8
+     },
+     "helper": {
+      "code_failed": 481,
+      "linked_after_code": 2009,
+      "none": 232,
+      "code_blocked_wrong_case": 1
+     },
+     "moved": {
+      "correct": 7359,
+      "linked_after_code": 559,
+      "code_failed": 133,
+      "ambiguous": 1
+     },
+     "dropped_second_surname": {
+      "correct": 4084,
+      "linked_after_code": 297,
+      "code_failed": 60,
+      "none": 9
+     },
+     "card_replaced": {
+      "linked_after_code": 4467,
+      "code_failed": 1136,
+      "ambiguous": 3
+     },
+     "surname_changed": {
+      "correct": 1589,
+      "none": 114,
+      "linked_after_code": 11,
+      "code_failed": 2
+     },
+     "nickname": {
+      "correct": 3356,
+      "linked_after_code": 234,
+      "code_failed": 67,
+      "none": 7
+     },
+     "dob_swapped": {
+      "code_failed": 52,
+      "linked_after_code": 227
+     },
+     "dob_year": {
+      "linked_after_code": 295,
+      "none": 28,
+      "code_failed": 89
+     }
+    }
+   }
+  ],
+  "wrong_examples": {
+   "name_dob_exact": [
+    {
+     "typed": "John Chavez 1993-12-26",
+     "noise": [
+      "dropped_second_surname"
+     ],
+     "linked_to": [
+      "Olivia Chavez 1998-02-11",
+      "John Chavez 1993-12-26"
+     ]
+    },
+    {
+     "typed": "Christopher Lopez 1972-03-19",
+     "noise": [
+      "surname_changed"
+     ],
+     "linked_to": [
+      "Jane Lopez 1968-03-24",
+      "Christopher Lopez 1972-03-19"
+     ]
+    },
+    {
+     "typed": "Jason Hernandez 1977-11-27",
+     "noise": [
+      "card_replaced"
+     ],
+     "linked_to": [
+      "Jason Hernandez 1977-11-27"
+     ]
+    }
+   ],
+   "name_dob_normalized": [
+    {
+     "typed": "Christopher Lopez 1972-03-19",
+     "noise": [
+      "surname_changed"
+     ],
+     "linked_to": [
+      "Jane Lopez 1968-03-24",
+      "Christopher Lopez 1972-03-19"
+     ]
+    },
+    {
+     "typed": "Jason Hernandez 1977-11-27",
+     "noise": [
+      "card_replaced"
+     ],
+     "linked_to": [
+      "Jason Hernandez 1977-11-27"
+     ]
+    }
+   ],
+   "name_dob_fuzzy": [
+    {
+     "typed": "Christopher Lopez 1972-03-19",
+     "noise": [
+      "surname_changed"
+     ],
+     "linked_to": [
+      "Jane Lopez 1968-03-24",
+      "Christopher Lopez 1972-03-19"
+     ]
+    },
+    {
+     "typed": "Adrian Hernandez 1980-07-10",
+     "noise": [],
+     "linked_to": [
+      "Ariana Hernandez 1980-07-10"
+     ]
+    },
+    {
+     "typed": "Jason Hernandez 1977-11-27",
+     "noise": [
+      "card_replaced"
+     ],
+     "linked_to": [
+      "Jason Hernandez 1977-11-27"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "knows_name_and_birthday": {
+    "name_dob_exact": true,
+    "name_dob_normalized": true,
+    "name_dob_fuzzy": true,
+    "card_only": false,
+    "card_dob": false,
+    "chain": false
+   },
+   "has_skimmed_card_number": {
+    "name_dob_exact": false,
+    "name_dob_normalized": false,
+    "name_dob_fuzzy": false,
+    "card_only": true,
+    "card_dob": false,
+    "chain": false
+   },
+   "has_card_and_birthday": {
+    "name_dob_exact": true,
+    "name_dob_normalized": true,
+    "name_dob_fuzzy": true,
+    "card_only": true,
+    "card_dob": true,
+    "chain": true
+   }
+  },
+  "attack_labels": {
+   "knows_name_and_birthday": "Knows the person's name and birth date (a relative, an ex-partner, a data broker)",
+   "has_skimmed_card_number": "Has the card number from a skimmer, but not the birth date",
+   "has_card_and_birthday": "Has the card number and the birth date, but not the phone"
+  },
+  "noise_counts": {
+   "typo": 2696,
+   "moved": 9667,
+   "dropped_second_surname": 4450,
+   "card_replaced": 7498,
+   "surname_changed": 1819,
+   "nickname": 3907,
+   "dob_swapped": 318,
+   "dob_year": 476
+  },
+  "roles": {
+   "head": 87772,
+   "helper": 2723,
+   "other_adult": 4598
+  },
+  "same_name_dob_pairs": 20,
+  "seconds": 45.3
+ }
+]

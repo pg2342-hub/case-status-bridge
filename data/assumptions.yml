@@ -1,0 +1,36 @@
+# Everything the identity-match study assumes. Public facts carry a source;
+# everything else is an assumption, picked to be plausible and easy to change.
+households: 380000          # 775,813 Arizona recipients (DES October count, reported by KJZZ 2025-11-28) / about 2 people per household (assumption)
+app_share: 0.25             # 1 in 4 SNAP households use the app (public figure from the app's state page)
+seed: 20261208
+
+adults:
+  second_adult_share: 0.40        # assumption
+  second_adult_same_surname: 0.70 # assumption
+  hispanic_share: 0.40            # assumption (Arizona is about a third Hispanic overall)
+  compound_surname_on_record: 0.20  # share of Hispanic adults whose case record holds two surnames (assumption)
+  age_bands:                       # head of household age, assumption
+    - [18, 29, 0.20]
+    - [30, 44, 0.30]
+    - [45, 59, 0.25]
+    - [60, 85, 0.25]
+
+app_user:
+  is_head: 0.85                   # the person typing is the head of household
+  is_other_adult: 0.12            # another adult on the case
+  is_helper_not_on_case: 0.03     # an adult child or neighbor helping, not on the case
+
+typing:                           # how the app entry differs from the state record (assumptions)
+  nickname: 0.06                  # Bob for Robert, when a nickname exists
+  drops_second_surname: 0.60      # of people with two surnames on record
+  surname_changed_not_on_case: 0.02
+  one_letter_typo: 0.03
+  dob_day_month_swapped: 0.01     # only possible when day <= 12
+  dob_year_off_by_one: 0.005
+  moved_zip_not_on_case: 0.10
+
+card:
+  saved_card_now_replaced: 0.08   # card number saved in the app belongs to a card since replaced (loss, theft, skimming)
+
+step_up:
+  phone_on_case_still_works: 0.80 # one-time code to the phone on the state record reaches the user

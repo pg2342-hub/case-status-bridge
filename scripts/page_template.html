@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case status bridge</title>
+<meta name="description" content="A benefits app prototype that turns a state SNAP case status into one dated next step; card plus birth date, else a one-time code, linked %%CHAIN%% percent of synthetic app users with no wrong links.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+
+.head .lead{max-width:44em}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"pick screen" "api screen";grid-template-rows:auto 1fr;gap:20px 24px;align-items:start;margin-top:28px}
+.pick{grid-area:pick;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:20px 22px}
+.pick h2,.api h2{all:unset;display:block;font:500 15px/1.3 var(--sans);margin:0 0 10px}
+.hh{display:grid;gap:6px}
+.hh button{display:block;width:100%;text-align:left;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:#fff;cursor:pointer;font:400 15px/1.3 var(--sans);color:var(--ink)}
+.hh button small{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.hh button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.hh button[aria-pressed=true] small{color:rgb(244 242 236/.75)}
+.api{grid-area:api;border:1px solid var(--rule);border-radius:16px;padding:18px 22px}
+.api p{margin:0 0 10px;font-size:13.5px;color:var(--ink-2)}
+.api pre{margin:0;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
+table.att td:first-child{min-width:12em}
+table.t td.n{white-space:nowrap}
+.op{font-size:11.5px}
+.screen{grid-area:screen;border:1px solid var(--rule);border-radius:16px;background:#fff;box-shadow:0 24px 48px -32px rgb(27 26 23/.35);overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.sbar .seg{margin:0}
+.today{font:12.5px/1.4 var(--mono);color:var(--ink-2)}
+.phone{max-width:380px;margin:26px auto 28px;border:1px solid var(--rule);border-radius:28px;padding:22px 22px 24px;background:#f7f7f5}
+.phone .who{font:12.5px/1.4 var(--mono);color:var(--ink-2);margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;font:500 12.5px/1 var(--mono);border:1px solid var(--ink)}
+.chip.now{background:var(--ink);color:var(--paper)}
+.chip.soon{border-style:dashed}
+.chip.info{background:var(--green-wash);border-color:var(--green-wash);color:var(--green)}
+.phone h3{margin:14px 0 10px;font:300 26px/1.2 var(--serif)}
+.phone p{margin:0 0 18px;font-size:16px;line-height:1.5}
+.cta{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--green);color:#fff;font:500 16px/1 var(--sans)}
+.cta.none{display:none}
+.out{font-size:12.5px;color:var(--ink-2);text-align:center;margin-top:8px}
+.ruleline{padding:14px 22px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-2)}
+.ruleline b{color:var(--ink);font-weight:500}
+.bars{width:100%;height:auto;font:13px var(--sans);fill:var(--ink)}
+.bars .rec{font-weight:600}
+.bars .pct,.bars .ax{font:12px var(--mono);fill:var(--ink-2)}
+.bars .tick{stroke:var(--rule-soft)}
+.b-direct{fill:var(--green)}.b-code{fill:var(--green-wash);stroke:var(--green);stroke-width:1}
+.b-miss{fill:#fff;stroke:var(--ink);stroke-width:1}.b-wrong{fill:var(--ink)}
+.bleg{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink-2);font-size:13px;margin:6px 0 0}
+.bleg span{display:inline-flex;align-items:center;gap:8px}
+.bleg i{width:12px;height:12px;border-radius:3px;border:1px solid transparent}
+.bleg .direct{background:var(--green)}.bleg .code{background:var(--green-wash);border-color:var(--green)}.bleg .miss{border-color:var(--ink)}.bleg .wrong{background:var(--ink)}
+.chart{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px;margin:18px 0}
+.op{font:500 12px/1 var(--mono);padding:5px 9px;border-radius:999px;white-space:nowrap;display:inline-block}
+.op.open{background:var(--ink);color:var(--paper)}
+.op.shut{background:var(--green-wash);color:var(--green)}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t th{text-align:left;font:500 13px/1.3 var(--sans);color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--rule)}
+table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{border:1px solid var(--rule);border-radius:16px;padding:16px 18px;background:#f7f7f5}
+.stat b{display:block;font:300 36px/1 var(--serif)}
+.stat span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:6px}
+@media (max-width:1000px){.desk{grid-template-columns:minmax(0,1fr);grid-template-areas:"pick" "screen" "api"}}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.phone{margin:18px 14px 20px}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Case status bridge</h1>
+<p class="lead">A prototype of a benefits app that reads a household's SNAP case status from the state and turns it into one next step with a date, in English or Spanish. It runs on Arizona Nutrition Assistance rules, a mock read-only state API, and a test of how to link an app user to the right case.</p>
+</div>
+
+<section class="desk" id="tool" aria-label="See a household's next step">
+  <div class="pick">
+    <h2 id="pickh">Pick a household</h2>
+    <div class="hh" id="hh" role="group" aria-labelledby="pickh"></div>
+  </div>
+  <article class="screen" aria-live="polite">
+    <div class="sbar">
+      <span class="today" id="today"></span>
+      <div class="seg" role="radiogroup" aria-label="Language"><button type="button" role="radio" aria-checked="true" data-l="en">English</button><button type="button" role="radio" aria-checked="false" data-l="es">Español</button></div>
+    </div>
+    <div class="phone">
+      <div class="who" id="who"></div>
+      <span class="chip" id="chip"></span>
+      <h3 id="title"></h3>
+      <p id="body"></p>
+      <div class="cta" id="cta"></div>
+      <div class="out" id="out">Opens the state's own portal or phone line. The app never writes to the case.</div>
+    </div>
+    <div class="ruleline"><b>Rule behind the date.</b> <span id="rule"></span></div>
+  </article>
+  <div class="api">
+    <h2>What the state API returned</h2>
+    <p>Read-only status for the linked case. Synthetic record.</p>
+    <pre id="json"></pre>
+  </div>
+</section>
+
+<div class="layout">
+<div class="content">
+
+<section id="match">
+  <h2>Linking a person to their case</h2>
+  <p class="point">Before the app can show any of this, it has to link the person to the right case without opening anyone else's. I built a statewide synthetic caseload of <b>%%N_HH%% households</b> with names drawn from Census and SSA data, had <b>%%N_USERS%% app users</b> type their details with realistic mistakes (nicknames, one of two surnames, typos, replaced cards, moves), and ran six ways of matching.</p>
+  <div class="stats">
+    <div class="stat"><b>%%EXACT%%%</b><span>linked by exact name and birth date. Nicknames and dropped second surnames (%%DROPPED%% people) fall out.</span></div>
+    <div class="stat"><b>%%CHAIN%%%</b><span>linked by the card the app already holds plus a birth date, else a one-time code to the phone on the case (%%CODE%%% needed the code).</span></div>
+    <div class="stat"><b>%%CHAINWRONG%%</b><span>wrong links for that method across three runs (%%TOTALUSERS%% app users). Name-based methods made up to %%WRONGMAX%% per run.</span></div>
+  </div>
+  <div class="chart">
+    %%BARS%%
+    <div class="bleg"><span><i class="direct"></i>Linked directly</span><span><i class="code"></i>Linked after a code</span><span><i class="miss"></i>Not linked (sent to the phone line)</span><span><i class="wrong"></i>Linked to someone else's case</span></div>
+  </div>
+  <p class="note">Fuzzy name matching links almost as many people, but it decides on facts that aren't secret. The table shows who could open a stranger's case under each method. The biggest remaining gap is a phone on the case that no longer works (%%CODEFAIL%%% of app users), which is a question for the agency, not a matching problem.</p>
+  <div class="scroll"><table class="t att"><thead><tr><th>Someone who</th>%%AHEAD%%</tr></thead><tbody>%%AROWS%%</tbody></table></div>
+</section>
+
+<section id="rules">
+  <h2>Every date rule, tested</h2>
+  <p class="point">The next step and its date come from published policy, so they can be checked line by line with the agency. These %%NROWS%% cases cover each path, including deadlines that land on a weekend or a state holiday.</p>
+  <div class="scroll"><table class="t"><thead><tr><th>Situation</th><th>Today</th><th>What the household sees</th><th>Due</th></tr></thead><tbody>%%ROWS%%</tbody></table></div>
+</section>
+
+<section id="spec">
+  <h2>Who builds what</h2>
+  <p class="point">The app reads status and computes the step. The agency exposes a match endpoint, a code service tied to the phone on record, and a read-only status call. Taking the action stays in the agency's own channels.</p>
+  <div class="scroll"><table class="t"><thead><tr><th>Piece</th><th>App</th><th>Agency</th></tr></thead><tbody>
+  <tr><td>Consent</td><td>Consent screen, unlink button, consent record</td><td>Accepts a consent ID on every call</td></tr>
+  <tr><td>Matching</td><td>Sends what the person typed plus the card number it holds</td><td>Matches against open cases; sends the code to the phone on the case</td></tr>
+  <tr><td>Status</td><td>Reads once a day and on app open</td><td>Approval, renewal, mid-year form, document requests, interview, closure dates</td></tr>
+  <tr><td>Next step</td><td>Computes the step and date from published rules</td><td>Confirms the rules match its system</td></tr>
+  <tr><td>Words</td><td>English and Spanish templates</td><td>Signs off once per template</td></tr>
+  <tr><td>Action</td><td>Links out</td><td>Unchanged: portal, phone line, office</td></tr>
+  </tbody></table></div>
+  <p class="note">Full requirements and open questions: <a href="https://github.com/pg2342-hub/case-status-bridge/blob/main/docs/integration_spec.md">integration_spec.md</a>. API: <a href="https://github.com/pg2342-hub/case-status-bridge/blob/main/spec/openapi.yaml">openapi.yaml</a>.</p>
+</section>
+
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#tool">Next step</a><a href="#match">Linking to a case</a><a href="#rules">Date rules</a><a href="#spec">Who builds what</a></nav>
+  <div><h3>Data</h3><p>Households, case records and card numbers are synthetic. Names come from public Census 2000 surname and SSA first-name tables; Arizona ZIP codes from a public list. Date rules come from the public DES policy manual. Typing error rates, household makeup and phone accuracy are assumptions, listed in data/assumptions.yml. First names use national SSA lists, which likely understate how often names repeat, so real accidental collisions may be higher than the %%PAIRS%% same-name, same-birthday pairs here.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.11+, PyYAML, rapidfuzz.</p><pre>python3 -m pytest -q
+python3 sim/run_match_study.py
+python3 mock_api/server.py</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/case-status-bridge">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const P=%%DATA%%;
+let cur=P[0],lang='en';
+const $=id=>document.getElementById(id);
+function chipText(s){if(s.urgency==='info')return lang==='en'?'Nothing due':'Nada pendiente';const d=s.days_left;
+ if(d===null)return lang==='en'?'Act now':'Actúe ya';
+ return lang==='en'?(d<=0?'Due today':'Due in '+d+(d===1?' day':' days')):(d<=0?'Vence hoy':'Vence en '+d+(d===1?' día':' días'));}
+function show(){const s=cur.step,t=cur[lang];
+ $('today').textContent=(lang==='en'?'Example date: ':'Fecha del ejemplo: ')+(lang==='en'?cur.today:cur.today_es);
+ $('who').textContent=cur.name;
+ const c=$('chip');c.className='chip '+s.urgency;c.textContent=chipText(s);
+ $('title').textContent=t.title;$('body').textContent=t.body;
+ $('cta').textContent=t.button;$('cta').className='cta'+(t.button?'':' none');$('out').hidden=!t.button;
+ $('rule').textContent=cur.rule;
+ $('json').textContent=JSON.stringify(cur.api,(k,v)=>v===null||(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===0)?undefined:v,1);
+ document.querySelectorAll('#hh button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===cur.key)));}
+const hh=$('hh');
+P.forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.k=p.key;b.innerHTML='';
+ b.append(p.name);const sm=document.createElement('small');sm.textContent=p.situation;b.append(sm);
+ b.addEventListener('click',()=>{cur=p;show()});hh.append(b)});
+document.querySelectorAll('.sbar .seg button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;
+ document.querySelectorAll('.sbar .seg button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));show()}));
+show();
+</script></body></html>
